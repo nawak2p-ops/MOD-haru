@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haru Pro v1.0</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#090910;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.card{
+width:360px;
+background:#1a1a24;
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 30px #8a2eff;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#b56cff;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+outline:none;
+border-radius:10px;
+background:#2b2b39;
+color:white;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#8a2eff;
+color:white;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#painel{
+display:none;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:8px;
+margin-bottom:15px;
+}
+
+.tab{
+display:none;
+}
+
+.tab.active{
+display:block;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#2a2a35;
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+}
+
+.switch{
+position:relative;
+width:50px;
+height:26px;
+}
+
+.switch input{
+display:none;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#555;
+border-radius:20px;
+transition:.3s;
+}
+
+.slider:before{
+content:"";
+position:absolute;
+height:20px;
+width:20px;
+left:3px;
+bottom:3px;
+background:white;
+border-radius:50%;
+transition:.3s;
+}
+
+input:checked + .slider{
+background:#9b36ff;
+}
+
+input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+#toast{
+position:fixed;
+top:25px;
+left:50%;
+transform:translateX(-50%);
+background:#9b36ff;
+padding:15px 35px;
+border-radius:10px;
+display:none;
+box-shadow:0 0 20px #9b36ff;
+}
+</style>
+</head>
+
+<body>
+
+<div id="toast"></div>
+
+<div class="card" id="login">
+
+<h1>Haru Pro v1.0</h1>
+
+<input id="user" placeholder="Usuário">
+<input id="pass" type="password" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+</div>
+
+<div class="card" id="painel">
+
+<h1>Haru Pro v1.0</h1>
+
+<div class="menu">
+<button onclick="abrir(0)">Mira</button>
+<button onclick="abrir(1)">Configurações</button>
+<button onclick="abrir(2)">Sistema</button>
+<button onclick="abrir(3)">Sobre</button>
+</div>
+
+<div class="tab active">
+
+<div class="item">
+Assistência de Mira
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+FlickRead
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+ControlShot
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+Precisão 
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+</div>
+
+<div class="tab">
+
+<div class="item">
+Modo Game
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+Otimização
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+120 FPS
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+</div>
+
+<div class="tab">
+
+<div class="item">
+Calibragem de Tela
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+Limpar Cache
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="item">
+Anti Lag
+<label class="switch">
+<input type="checkbox" onchange="toast(this)">
+<span class="slider"></span>
+</label>
+</div>
+
+</div>
+
+<div class="tab">
+<h2>Produção</h2>
+<p>Haru Pro v1.0</p>
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+if(user.value=="admin" && pass.value=="1234"){
+login.style.display="none";
+painel.style.display="block";
+}else{
+alert("Usuário ou senha inválidos.");
+}
+
+}
+
+function abrir(i){
+
+let tabs=document.querySelectorAll(".tab");
+
+tabs.forEach(t=>t.classList.remove("active"));
+
+tabs[i].classList.add("active");
+
+}
+
+function toast(e){
+
+let t=document.getElementById("toast");
+
+t.innerHTML=e.checked?"Aplicado":"Desativado";
+
+t.style.display="block";
+
+setTimeout(()=>{
+t.style.display="none";
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>
